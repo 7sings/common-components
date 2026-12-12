@@ -1,0 +1,66 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #181f34;
+  background: #f6f8fc;
+  --el-color-primary: #5255d9;
+  --el-color-primary-light-3: #7578ed;
+  --el-color-primary-light-9: #f0f1ff;
+  --el-color-danger: #d54658;
+  --el-border-color: #dce1eb;
+  --el-border-radius-base: 7px;
+  --line: #e6eaf1;
+}
+
+body, h1, pre { margin: 0; }
+header { background: white; border-bottom: 1px solid var(--line); }
+nav, main { width: min(1120px, 92%); margin: auto; }
+nav, .intro, .bar, .tabs, .controls, .controls label, .install, .bar button {
+  display: flex;
+  align-items: center;
+}
+nav { height: 68px; gap: 12px; }
+.mark { width: 32px; color: var(--el-color-primary); }
+nav strong { font-size: 18px; letter-spacing: -.5px; }
+.section { color: #667085; font-size: 14px; padding-left: 18px; margin-left: 6px; border-left: 1px solid #d9dfeb; }
+.version { margin-left: auto; color: #5255c2; font: 12px ui-monospace, monospace; background: #f0f0ff; border-radius: 6px; padding: 4px 8px; }
+nav a { display: flex; width: 22px; color: #222b42; margin-left: 8px; }
+.intro { margin: 48px 0 28px; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+h1 { font-size: 36px; letter-spacing: -1px; line-height: 1.3; }
+h1 span { font-size: 28px; margin-left: 4px; }
+.intro p { font-size: 14px; color: #68738a; margin: 10px 0 0; line-height: 1.6; }
+.install, .bar button { font: inherit; border: none; background: none; color: #5e687e; cursor: pointer; padding: 0; gap: 7px; }
+.install { font: 13px ui-monospace, monospace; padding: 12px 14px; border: 1px solid #dde2ec; border-radius: 8px; background: white; color: #374059; }
+.install span { color: var(--el-color-primary); }
+.install svg { width: 16px; margin-left: 8px; color: #75829b; }
+.demo { background: white; border: 1px solid #dfe4ef; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px #17274706, 0 2px 4px #17274703; margin-bottom: 44px; }
+.bar { justify-content: space-between; padding: 0 28px; border-bottom: 1px solid var(--line); font-size: 14px; flex-wrap: wrap; }
+.bar svg { width: 17px; }
+.tabs { gap: 28px; }
+.tabs button { height: 58px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs button[aria-pressed=true], .bar button:hover, .install:hover { color: var(--el-color-primary); }
+.tabs button[aria-pressed=true] { border-color: currentColor; font-weight: 600; }
+.controls { gap: 20px; color: #58637a; font-size: 13px; }
+.controls label { gap: 9px; cursor: pointer; }
+.controls button { border-left: 1px solid var(--line); padding-left: 20px; }
+.preview { padding: 26px 28px; }
+.preview .cc-toolbar { margin-bottom: 22px; }
+.preview .cc-toolbar .el-button, .preview .el-input__wrapper { min-height: 36px; box-sizing: border-box; }
+.preview .el-table { --el-table-border-color: var(--line); --el-table-header-bg-color: #f6f8fc; --el-table-header-text-color: #4e5b72; --el-table-text-color: #465169; border-radius: 8px 8px 0 0; }
+.preview .el-table th.el-table__cell { height: 46px; font-weight: 550; }
+.preview .el-table td.el-table__cell { height: 64px; }
+.preview .el-table .cell { padding-inline: 18px; }
+.preview .el-pagination { margin-top: 22px; --el-pagination-button-bg-color: #f5f7fa; }
+.preview .el-pagination__total { margin-right: auto; }
+pre { padding: 24px; background: #1c2234; color: #e0e6fa; line-height: 1.7; overflow: auto; max-height: 65vh; }
+@media (max-width: 680px) {
+  .section { display: none; }
+  nav { height: 58px; gap: 7px; }
+  nav strong { font-size: 15px; }
+  .mark { width: 26px; }
+  .intro { margin: 28px 0 20px; gap: 14px; }
+  .install { font-size: 12px; }
+  .bar { padding: 0 14px; }
+  .controls { width: 100%; justify-content: space-between; padding: 12px 0; gap: 6px; }
+  .preview { padding: 16px 14px; }
+  .preview .el-pagination__total { margin-right: 10px; }
+}

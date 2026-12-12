@@ -1,0 +1,97 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  queue: max
+
+jobs:
+  build:
+    if: github.repository == '7sings/common-components' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check published versions
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=$(jq -er '.name' package.json)
+          version=$(jq -er '.version' package.json)
+          if [[ "$name" != '@7sings/common-components' ]]; then
+            echo "::error::Unexpected package name: $name"
+            exit 1
+          fi
+          stable='^(0|[1-9][0-9]*)[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$'
+          if [[ ! "$version" =~ $stable ]]; then
+            echo "Skip: $version is not a stable release."
+            exit 0
+          fi
+          latest=$(npm view "$name" versions --json --registry=https://registry.npmjs.org/ |
+            jq -er '[.] | flatten | .[]' | grep -E "$stable" | sort -V | tail -n 1)
+          if [[ "$version" == "$latest" || "$(printf '%s\n' "$version" "$latest" | sort -V | tail -n 1)" != "$version" ]]; then
+            echo "Skip: $name@$version is not newer than $latest."
+            exit 0
+          fi
+          echo "New release: $latest -> $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.version != ''
+        run: npm ci
+      - if: steps.check.outputs.version != ''
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      - if: steps.check.outputs.version != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: npm-package
+          path: ${{ runner.temp }}/7sings-common-components-${{ steps.check.outputs.version }}.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: needs.build.outputs.version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: npm-package
+      - name: Publish and verify latest
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          npm publish "./7sings-common-components-$VERSION.tgz" --access public --ignore-scripts
+          for attempt in {1..30}; do
+            if [[ "$(npm view @7sings/common-components@latest version --prefer-online --fetch-retries=0 --fetch-timeout=8000)" == "$VERSION" ]]; then
+              echo "Published @7sings/common-components@$VERSION"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::npm accepted the upload but latest is not confirmed. Check npm before retrying."
+          exit 1
