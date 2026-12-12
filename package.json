@@ -1,13 +1,15 @@
 {
   "name": "@7sings/common-components",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 与 Element Plus 表格组件，支持类型推断、搜索、排序、分页和 Excel 导出。",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/7sings/common-components.git"
   },
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,7 +21,9 @@
     },
     "./style.css": "./dist/style.css"
   },
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
