@@ -51,3 +51,7 @@ Playground 从 `../../src` 引入本地组件，无需安装已发布的包、�
 推送或合并到 `main` 后，[发布工作流](workflows/publish.yml) 会对比 npm 上已有的正式版本。只有更高的正式版本才会触发打包与发布；相同版本、回退版本和预发布版本都会跳过。可在 [GitHub Actions](https://github.com/7sings/common-components/actions/workflows/publish.yml) 查看结果。
 
 仓库首页显示本文件 `.github/README.md`，npm 包使用根目录的 `README.md`。修改使用文档后，npm 页面会在新版本发布时更新。
+
+## 许可证
+
+[MIT](../LICENSE) © 2026 7sings

@@ -95,3 +95,7 @@ const buttons: TableButton<Member>[] = [
 ```
 
 更多用法见[成员管理示例](https://github.com/7sings/common-components/blob/main/playground/src/Members.vue)，包含添加、编辑、删除确认和状态标签。
+
+## 许可证
+
+[MIT](https://github.com/7sings/common-components/blob/main/LICENSE) © 2026 7sings
